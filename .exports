@@ -31,7 +31,7 @@ export MANPAGER='less -X';
 
 # Avoid issues with `gpg`, see
 # https://stackoverflow.com/a/42265848/96656
-export GPG_TTY=$(tty);
+[[ -t 0 ]] && export GPG_TTY="$(tty)"
 
 # Hide Bash deprecation warnings (if any).
 export BASH_SILENCE_DEPRECATION_WARNING=1;
